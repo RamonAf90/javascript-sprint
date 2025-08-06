@@ -1,50 +1,50 @@
 function extractContent(content, start, end) {
 
   if (start === '' && end === '') {
-    return Array.isArray(content) ? [] : content;
+    return Array.isArray(content) ? [] : (typeof content === 'string' ? content : undefined);
   }
 
   if (Array.isArray(content)) {
-    let startIndex = start ? content.indexOf(start) : 0;
-    let endIndex = end ? content.indexOf(end) : content.length - 1;
+    if (start === '' || end === '') return [];
 
-    if (startIndex === -1) startIndex = 0;
-    if (endIndex === -1) endIndex = content.length - 1;
+    const startIndex = content.indexOf(start);
+    const endIndex = content.lastIndexOf(end);
+
+    if (startIndex === -1 || endIndex === -1) return [];
+    if (startIndex > endIndex) return [];
 
     return content.slice(startIndex, endIndex + 1);
   }
 
   if (typeof content === 'string') {
-    let startIndex;
-    let startFound = false;
-    if (start === '') {
-      startIndex = 0;
-      startFound = true;
-    } else {
-      const idx = content.indexOf(start);
-      if (idx === -1) {
-        startIndex = content.length - 1;
-        startFound = false;
-      } else {
-        startIndex = idx;
-        startFound = true;
-      }
+    if (start === '' && end !== '') {
+      const idx = content.indexOf(end);
+      if (idx === -1) return '';
+      return content.slice(0, idx + 1);
     }
 
-    let endIndex;
-    if (end === '') {
-      endIndex = content.length - 1;
-    } else {
-      const searchFrom = startFound ? startIndex + start.length : startIndex;
-      const idx2 = content.indexOf(end, searchFrom);
-      if (idx2 === -1) {
-        endIndex = content.length - 1;
-      } else {
-        endIndex = idx2;
-      }
+    if (start !== '' && end === '') {
+      const sIdx = content.indexOf(start);
+      if (sIdx === -1) return '';
+      return content.slice(sIdx); 
     }
 
-    return content.slice(startIndex, endIndex + 1);
+    if (start !== '' && end !== '') {
+      const sIdx = content.indexOf(start);
+      if (sIdx === -1) return '';
+
+      const searchFrom = sIdx + start.length;
+      const eIdx = content.indexOf(end, searchFrom);
+
+      if (eIdx === -1) {
+        if (start === end) {
+          return content.slice(sIdx, sIdx + start.length);
+        }
+        return '';
+      }
+
+      return content.slice(sIdx, eIdx + 1);
+    }
   }
 
   return undefined;
