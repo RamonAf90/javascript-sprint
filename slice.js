@@ -34,14 +34,9 @@ function extractContent(content, start, end) {
       if (sIdx === -1) return '';
 
       const searchFrom = sIdx + start.length;
-      const eIdx = content.indexOf(end, searchFrom);
+      const eIdx = content.lastIndexOf(end);
 
-      if (eIdx === -1) {
-        if (start === end) {
-          return content.slice(sIdx, sIdx + start.length);
-        }
-        return '';
-      }
+      if (eIdx === -1 || eIdx < sIdx) return '';
 
       return content.slice(sIdx, eIdx + 1);
     }
@@ -62,3 +57,4 @@ console.log(extractContent(blogPost, 'b', 'b'));
 console.log(extractContent(blogPost, 'big', 'fox'));
 console.log(extractContent(blogPost, '', 'brown'));
 console.log(extractContent(blogPost, 'jump', ''));
+console.log(extractContent('NUYUWJOc', 'N', 'U'));
