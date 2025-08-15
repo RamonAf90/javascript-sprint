@@ -17,5 +17,3 @@ function compoundFilter(products) {
     product.location !== "Underground"
   );
 }
-
-
