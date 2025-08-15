@@ -18,5 +18,5 @@ function printPrettyDate(date) {
         if (hours === 0) hours = 12;
     }
     const formattedDate = `Today is ${dayNames[dayweek]}, ${monthNames[month]} ${day}, ${year},and the time is ${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')} ${ampm}`;
-    return formattedDate;
+    return console.log(formattedDate);
 }
