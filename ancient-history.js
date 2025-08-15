@@ -13,8 +13,3 @@ function classifyDate(date) {
         return "past";
     }
 }
-
-console.log(classifyDate(new Date())); // past
-console.log(classifyDate(new Date('2020-01-01'))); // ancient
-console.log(classifyDate(new Date('2025-01-01'))); // future یا distant future بسته به امروز
-console.log(classifyDate(new Date('2050-01-01'))); // distant future
