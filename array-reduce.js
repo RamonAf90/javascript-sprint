@@ -5,10 +5,11 @@ function getTotalFromShoppingBasket(basket) {
 }
 
 function getAverageAge(people) {
-  const totalAge = people.reduce((sum, person) => {
-    return sum + person.age;
-  }, 0);
-  return totalAge / people.length;
+    if (people.length === 0) return 0;
+    const totalAge = people.reduce((sum, person) => {
+        return sum + person.age;
+    }, 0);
+    return totalAge / people.length;
 }
 
 function concatenateObjects(objects) {
