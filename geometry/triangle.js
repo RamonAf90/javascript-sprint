@@ -1,9 +1,9 @@
 
 class Triangle {
   constructor(sideA, sideB, sideC) {
-    this.sideA = Number(sideA);
-    this.sideB = Number(sideB);
-    this.sideC = Number(sideC);
+    this.sideA = sideA;
+    this.sideB = sideB;
+    this.sideC = sideC;
   }
 
   perimeter() {
@@ -13,9 +13,7 @@ class Triangle {
   area() {
     
     const s = this.perimeter() / 2;
-    const a = this.sideA, b = this.sideB, c = this.sideC;
-    const inside = s * (s - a) * (s - b) * (s - c);
-    return Math.sqrt(inside);
+    return Math.sqrt(s * (s - this.sideA) * (s - this.sideB) * (s - this.sideC));
   }
 }
 
