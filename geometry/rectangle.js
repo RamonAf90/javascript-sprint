@@ -1,8 +1,8 @@
 
 class Rectangle {
   constructor(width, height) {
-    this.width = Number(width);
-    this.height = Number(height);
+    this.width = width;
+    this.height = height;
   }
 
   area() {
