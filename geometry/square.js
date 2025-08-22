@@ -1,5 +1,5 @@
 
-const { Rectangle } = require('./rectangle');
+import { Rectangle } from "./rectangle.js";
 
 class Square extends Rectangle {
   constructor(side) {
@@ -11,4 +11,4 @@ class Square extends Rectangle {
 
 const square = new Square(4);
 
-module.exports = { Square, square };
+export { Square, square };
