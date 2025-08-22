@@ -10,4 +10,4 @@ const rectObj = {
   }
 };
 
-module.exports = { rectObj };
+export { rectObj };
