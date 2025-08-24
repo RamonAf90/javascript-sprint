@@ -11,7 +11,7 @@ function getElementsByClassName(className) {
 // getElementById
 function getElementById(id) {
   const element = document.getElementById(id);
-  return element || undefined; // اگر وجود نداشت، undefined بده
+  return element || undefined; // Return undefined if not found
 }
 
 // getElementsByAttribute
