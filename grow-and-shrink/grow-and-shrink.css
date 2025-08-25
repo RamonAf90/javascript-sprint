@@ -1,0 +1,33 @@
+
+.letter-container {
+  display: flex;
+  flex-wrap: wrap;
+  max-width: 400px;
+  margin: 20px auto;
+  gap: 8px;
+  justify-content: center;
+}
+
+.letter {
+  padding: 8px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.letter.selected {
+  font-weight: bold;
+  border-bottom: 2px solid #333;
+}
+
+.button-container {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+button {
+  padding: 8px 12px;
+  font-size: 16px;
+  cursor: pointer;
+}
