@@ -52,13 +52,14 @@ function initializeAlphaJail() {
 
       if (currentChar) {
         currentChar.classList.remove("follow");
+        currentChar.classList.remove("trapped");
       }
 
       const charDiv = document.createElement("div");
       charDiv.classList.add("character", "follow");
       charDiv.textContent = key;
 
-      charDiv.style.left = `${mouseX - 15}px`; // نصف width
+      charDiv.style.left = `${mouseX - 15}px`; 
       charDiv.style.top = `${mouseY - 15}px`;
 
       document.body.appendChild(charDiv);
