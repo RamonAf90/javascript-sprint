@@ -85,6 +85,7 @@ function initializeAlphaJail() {
   inside.addEventListener("mouseleave", () => {
     if (currentChar && currentChar.classList.contains("follow")) {
       currentChar.classList.remove("follow");
+      currentChar.classList.remove("trapped");
       currentChar = null;
     }
   });
