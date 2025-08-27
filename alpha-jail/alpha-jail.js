@@ -1,95 +1,81 @@
-function initializeAlphaJail() {
-  const outside = document.createElement("div");
-  outside.classList.add("zone", "outside");
+const ORANGE = "var(--orange)";
 
-  const inside = document.createElement("div");
-  inside.classList.add("zone", "inside");
+const outside = document.createElement("div");
+outside.className = "zone outside";
 
-  document.body.append(outside, inside);
+const inside = document.createElement("div");
+inside.className = "zone inside";
 
-  let currentChar = null;
-  let mouseX = 0;
-  let mouseY = 0;
+document.body.append(outside, inside);
 
-  document.addEventListener("mousemove", (e) => {
-    mouseX = e.clientX;
-    mouseY = e.clientY;
+let currentChar = null;
+let mouseX = 0;
+let mouseY = 0;
 
-    if (currentChar && currentChar.classList.contains("follow")) {
-      if (currentChar.classList.contains("trapped")) {
-        const rect = inside.getBoundingClientRect();
-        const halfW = currentChar.offsetWidth / 2;
-        const halfH = currentChar.offsetHeight / 2;
-
-        let newX = Math.min(
-          rect.right - halfW,
-          Math.max(rect.left + halfW, mouseX)
-        );
-        let newY = Math.min(
-          rect.bottom - halfH,
-          Math.max(rect.top + halfH, mouseY)
-        );
-
-        currentChar.style.left = `${newX - halfW}px`;
-        currentChar.style.top = `${newY - halfH}px`;
-      } else {
-        currentChar.style.left = `${mouseX - currentChar.offsetWidth / 2}px`;
-        currentChar.style.top = `${mouseY - currentChar.offsetHeight / 2}px`;
-      }
-    }
-  });
-
-  document.addEventListener("keydown", (e) => {
-    const key = e.key;
-
-    if (key === "Escape") {
-      document.querySelectorAll(".character").forEach((c) => c.remove());
-      currentChar = null;
-      return;
-    }
-
-    if (/^[a-z]$/.test(key)) {
-
-      if (currentChar) {
-        currentChar.classList.remove("follow");
-        currentChar.classList.remove("trapped");
-      }
-
-      const charDiv = document.createElement("div");
-      charDiv.classList.add("character", "follow");
-      charDiv.textContent = key;
-
-      charDiv.style.left = `${mouseX - 15}px`; 
-      charDiv.style.top = `${mouseY - 15}px`;
-
-      document.body.appendChild(charDiv);
-      currentChar = charDiv;
-
-      const rect = inside.getBoundingClientRect();
-      if (
-        mouseX >= rect.left &&
-        mouseX <= rect.right &&
-        mouseY >= rect.top &&
-        mouseY <= rect.bottom
-      ) {
-        currentChar.classList.add("trapped");
-      }
-    }
-  });
-
-  inside.addEventListener("mouseenter", () => {
-    if (currentChar && currentChar.classList.contains("follow")) {
-      currentChar.classList.add("trapped");
-    }
-  });
-
-  inside.addEventListener("mouseleave", () => {
-    if (currentChar && currentChar.classList.contains("follow")) {
-      currentChar.classList.remove("follow");
-      currentChar.classList.remove("trapped");
-      currentChar = null;
-    }
-  });
+function isInJail(x, y) {
+  const r = inside.getBoundingClientRect();
+  return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
 }
 
-window.initializeAlphaJail = initializeAlphaJail;
+document.addEventListener("mousemove", (e) => {
+  mouseX = e.clientX;
+  mouseY = e.clientY;
+
+  if (currentChar && currentChar.classList.contains("follow")) {
+    currentChar.style.left = mouseX + "px";
+    currentChar.style.top = mouseY + "px";
+  }
+});
+
+inside.addEventListener("mouseenter", () => {
+  if (currentChar && currentChar.classList.contains("follow")) {
+    currentChar.classList.add("trapped");
+    currentChar.style.background = ORANGE;
+  }
+});
+
+inside.addEventListener("mousemove", () => {
+  if (currentChar && currentChar.classList.contains("follow")) {
+    currentChar.style.left = mouseX + "px";
+    currentChar.style.top = mouseY + "px";
+  }
+});
+
+inside.addEventListener("mouseleave", () => {
+  if (currentChar) {
+    currentChar.classList.remove("follow");
+    currentChar = null;
+  }
+});
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    document.querySelectorAll(".character").forEach((c) => c.remove());
+    currentChar = null;
+    return;
+  }
+
+  if (!/^[a-z]$/.test(e.key)) return;
+
+  if (currentChar) {
+    currentChar.classList.remove("follow");
+    currentChar = null;
+  }
+
+  const char = document.createElement("div");
+  char.className = "character follow";
+  char.textContent = e.key;
+  char.style.position = "fixed";
+  char.style.left = mouseX + "px";
+  char.style.top = mouseY + "px";
+  char.style.transform = "translate(-50%, -50%)";
+  char.style.background = "white";
+
+  if (isInJail(mouseX, mouseY)) {
+    char.classList.add("trapped");
+    char.style.background = ORANGE;
+  }
+
+  document.body.appendChild(char);
+  currentChar = char;
+});
