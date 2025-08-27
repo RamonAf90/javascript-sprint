@@ -1,0 +1,42 @@
+:root {
+  --orange: orange;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.zone {
+  flex: 1;
+  border: 1px solid #ccc;
+  position: relative;
+}
+
+.outside {
+  background-color: #f0f0f0;
+}
+
+.inside {
+  background-color: #e0e0ff;
+}
+
+.character {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  background-color: white;
+  border: 1px solid black;
+  border-radius: 4px;
+  text-align: center;
+  line-height: 30px;
+  font-weight: bold;
+  pointer-events: none; /* موس روش گیر نکنه */
+}
+
+.character.trapped {
+  background-color: var(--orange);
+}
